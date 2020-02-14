@@ -14,9 +14,9 @@ While a very good instruction article on DAT and JMON, very little in explanatio
 ## Prediction
 
 ## Method 
-* document and comment JMON code
-* flow chart the code
-* explain how the systems work, ie data to sounds and back
+* analyze Jims comments on JMON code
+* flow chart the comments and code
+* explain how the systems work wrt DAT
 * theory of presented methodology
 
 ## Test
