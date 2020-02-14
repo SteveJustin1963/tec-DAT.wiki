@@ -14,8 +14,8 @@ While a very good instruction article on DAT and JMON, very little in explanatio
 ## Prediction
 
 ## Method 
-* analyze Jims comments on JMON code and flow chart the comments and code (https://github.com/SteveJustin1963/tec-JMON)
-
+* analyze Jims comments on JMON code and flow chart the comments and code 
+https://github.com/SteveJustin1963/tec-JMON
 * explain how the systems work wrt DAT
 * theory of presented methodology
 
