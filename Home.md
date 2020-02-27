@@ -41,7 +41,12 @@ https://hackaday.com/2018/10/07/reading-old-data-tapes-the-hard-way/
 * LCD 128 X 64 
 * Composite Video --> CRT 
 * I2C OLED
-* 
+
+2. Storage upgrade
+* Floppy
+* HDU
+* SDRAM
+* USB Memory
 
 
 
