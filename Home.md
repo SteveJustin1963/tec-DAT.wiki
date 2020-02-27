@@ -36,6 +36,12 @@ https://hackaday.com/2018/10/07/reading-old-data-tapes-the-hard-way/
 
 
 ## Iterate, new hypotheses or predictions
+1. Screen upgrade
+* LCD; 20 x 4 
+* LCD 128 X 64 
+* Composite Video --> CRT 
+* I2C OLED
+* 
 
 
 
