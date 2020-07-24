@@ -6,7 +6,7 @@ Welcome to the tec-DAT wiki!
 ## Introduction 
 
 ## Observe and Question 
-While a very good instruction article on DAT and JMON, very little in explanation of design theory of the operation is given.
+While a very good instruction article on DAT and JMON, very little in explanation of theory of operation is given.
 
 ## Theory - testable
 
@@ -39,14 +39,10 @@ https://hackaday.com/2018/10/07/reading-old-data-tapes-the-hard-way/
 1. Screen upgrade
 * LCD; 20 x 4 
 * LCD 128 X 64 
-* Composite Video --> CRT 
 * I2C OLED
+* Composite Video
+* VGA
 
-2. Storage upgrade
-* Floppy
-* HDU
-* SDRAM
-* USB Memory
 
 
 
