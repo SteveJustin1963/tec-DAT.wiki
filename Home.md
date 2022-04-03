@@ -1,6 +1,4 @@
-## Chats
-https://www.facebook.com/groups/AusVintage/search/?query=DAT&epa=SEARCH_BOX
-
+- https://www.facebook.com/groups/AusVintage/search/?query=DAT&epa=SEARCH_BOX
 - analyze Jims comments on JMON code and flow chart the comments and code 
 - explain how the systems work wrt DAT
 - theory of presented methodology
