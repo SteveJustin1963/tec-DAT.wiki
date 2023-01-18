@@ -73,7 +73,7 @@ Call up the cassette software by pressing SHIFT and ZERO together. If you have n
 - Run the Tape Output Routine which outputs a leader of low frequency tone, the File Information Block, several seconds of high frequency middle sync, breaks the data up into blocks of 256 bytes and outputted with a checksum at the end of each block, showing a counter on the TEC LED display showing the number of complete blocks left, outputting an end of file high frequency tone at the end.
 - Input the tape by running the Tape Input Loop which detects a valid leader by counting 1000 cycles of low frequency tone, waits until it detects the start bit of the File Information Block, loads the block in and does a checksum compare, tests the file number window, and the optional start window, then loads and tests the data blocks, verifies that the correct number of bytes have been read in and loaded, clears the Tape File Information Block and the optional go address, checks that the end address is not lower than the start address, and jumps to the next operation or returns to the main program.
 
-##  more detialed
+##  more detailed
 1. The Save Routine Preamble:
 - Shifts the file number, start address, and optional go address across to the Tape File Information Block
 - Calculates the length of the block and transfers it to the Tape File Information Block
@@ -186,7 +186,6 @@ There are still other methods as well see https://en.wikipedia.org/wiki/Phase-sh
 - https://github.com/SteveJustin1963/tec-MAGAZINES/blob/master/talking_electronics_15.pdf
 - https://github.com/SteveJustin1963/tec-MONITOR
 - https://easyeda.com/editor#id=5436587669434d578bdf98f6c96d4d5b
-
 
 
 
