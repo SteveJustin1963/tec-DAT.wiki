@@ -181,7 +181,7 @@ L0680:
 
 
 ## General Theory on encoding data onto tape 
-this not necessarily how the DAT does it, see monitor code and comments
+The DAT uses freq for 0 and 1, see monitor code for comments
 
 This can be done by changing the 
 - amplitude, 
