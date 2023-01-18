@@ -113,14 +113,7 @@ Call up the cassette software by pressing SHIFT and ZERO together. If you have n
 - The end address is checked against the start address, if end is lower than start, the routine will jump to display an error message.
 - The routine then jumps to the next operation or returns to the main program.
 
-5. The overall process is as follows:
-- Prepare the data to be saved
-- Format the tape
-- Calibrate the tape drive
-- Run the Save Routine Preamble which shifts the file number, start address, and optional go address across to the Tape File Information Block, calculates the length of the block and transfers it to the Tape File Information Block, and check if the end address is lower than the start address, the routine will jump to display an error message
-- Final Tape Set-up by placing FFFF in the optional go window before entering the perimeter handler
-- Run the Tape Output Routine which outputs a leader of low frequency tone, the File Information Block, several seconds of high frequency middle sync, breaks the data up into blocks of 256 bytes and outputted with a checksum at the end of each block, showing a counter on the TEC LED display showing the number of complete blocks left, outputting an end of file high frequency tone at the end.
-- Input the tape by running the Tape Input Loop which detects a valid leader by counting 1000 cycles of low frequency tone, waits until it detects the start bit of the File Information Block, loads the block in and does a checksum compare, tests the file number window, and the optional start window, then loads and tests the data blocks, verifies that the correct number of bytes have been read in and loaded, clears the Tape File Information Block and the optional go address, checks that the end address is not lower than the start address, and jumps to the next operation or returns to the main program.
+
 
 ## tones generating and decoding
 In the code you've provided, tones are generated using a software-based approach. The code uses two routines, L0684 and L0680, to output high and low tones respectively. These routines take a single argument, the duration of the tone in machine cycles.
