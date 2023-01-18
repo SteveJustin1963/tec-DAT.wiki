@@ -1,8 +1,14 @@
-![image](https://user-images.githubusercontent.com/58069246/194963611-d41bad0c-b4dc-4c26-b323-f16f9e48dcba.png)
 ![image](https://user-images.githubusercontent.com/58069246/194963815-36d04151-a8da-4b67-8188-45da40566032.png)
 
+![image](https://user-images.githubusercontent.com/58069246/213081798-252876b8-6f4e-4a38-9460-87574991418e.png)
 
-## JMON - J Monitor
+![image](https://user-images.githubusercontent.com/58069246/213082340-afe1e256-bc56-4e52-adf9-4756c938b9f0.png)
+
+![image](https://user-images.githubusercontent.com/58069246/213081906-802e885e-6195-4ec0-a6f7-d8fb87a7deda.png)
+
+![image](https://user-images.githubusercontent.com/58069246/213082010-15d121a9-a9f3-4754-85ba-6d49dc45afff.png)
+
+ 
 
 ## MENU DRIVER 
 - various utilities 
@@ -52,7 +58,6 @@ Call up the cassette software by pressing SHIFT and ZERO together. If you have n
 
  
 
-## Tape Circuit
 
 
 ## JMON monitor code listing
