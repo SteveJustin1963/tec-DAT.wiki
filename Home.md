@@ -62,16 +62,27 @@ Call up the cassette software by pressing SHIFT and ZERO together. If you have n
 
 
 
-## JMON monitor code listing
+## JMON monitor  
 
-The Save Routine Preamble:
+## overall process 
+- Prepare the data to be saved
+- Format the tape
+- Calibrate the tape drive
+- Run the Save Routine Preamble which shifts the file number, start address, and optional go address across to the Tape File Information Block, calculates the length of the block and transfers it to the Tape File Information Block, and check if the end address is lower than the start address, the routine will jump to display an error message
+- Final Tape Set-up by placing FFFF in the optional go window before entering the perimeter handler
+- Run the Tape Output Routine which outputs a leader of low frequency tone, the File Information Block, several seconds of high frequency middle sync, breaks the data up into blocks of 256 bytes and outputted with a checksum at the end of each block, showing a counter on the TEC LED display showing the number of complete blocks left, outputting an end of file high frequency tone at the end.
+- Input the tape by running the Tape Input Loop which detects a valid leader by counting 1000 cycles of low frequency tone, waits until it detects the start bit of the File Information Block, loads the block in and does a checksum compare, tests the file number window, and the optional start window, then loads and tests the data blocks, verifies that the correct number of bytes have been read in and loaded, clears the Tape File Information Block and the optional go address, checks that the end address is not lower than the start address, and jumps to the next operation or returns to the main program.
+
+##  more detialed
+1. The Save Routine Preamble:
 - Shifts the file number, start address, and optional go address across to the Tape File Information Block
 - Calculates the length of the block and transfers it to the Tape File Information Block
 - If the end address is lower than the start address, the routine will jump to display an error message
 
-Final Tape Set-up:
+2. Final Tape Set-up:
 - Places FFFF in the optional go window before entering the perimeter handler
-- Tape Output Routine:
+
+3. Tape Output Routine:
 - Outputs a leader of low frequency tone
 - Outputs the File Information Block
 - Outputs several seconds of high frequency middle sync
@@ -80,28 +91,36 @@ Final Tape Set-up:
 - If there is an odd-sized block, it is outputted as the last block
 - Outputs an end of file high frequency tone at the end.
 
-Output loop starts here.
-- The byte counter and block formation applies to the Tape Input Loop as well
-
-Tape Input Loop:
-- The Tape Input Routine uses the time it takes to output the middle sync to display the file number.
+4. Tape Input Loop:
+- Detects a valid leader by counting 1000 cycles of low frequency tone
+- Waits until it detects the start bit of the File Information Block
+- The block is loaded in and a checksum compare is done
+- If an error is detected, the routine jumps to display "FAIL -XX", otherwise the file number is converted to display format and displayed for a few seconds.
+- Test is done on the required file number window, if it is FFFF, the routine skips ahead to load/test the file.
+- Otherwise, the required file number is subtracted from the just loaded file number.
+- If the result is zero, then the file is the one selected and is loaded/tested.
+- The optional start window is tested for FFFF.
+- If it is, the start address from the tape is used.
+- If the optional start buffer has something other than FFFF, then the address here is used as the start address to load/test the tape.
+- The Tape Input Routine loads and tests the data blocks from the tape.
 - The blocks of data are read in and checked for errors using the checksum at the end of each block.
-- If an error is detected, the routine will jump to display an error message.
-- The TEC LED display shows the number of complete blocks left to be read in.
+- A counter is shown on the TEC LED display showing the number of complete blocks left to be read in.
 - If there is an odd-sized block, it is read in as the last block.
 - After all the blocks have been read in, the routine checks for the end of file high frequency tone.
 - If the tone is not detected, the routine will jump to display an error message.
-- If the end of file tone is detected, the routine jumps to the post-amble routine.
-
-The Save Routine Post-amble:
-- Verifies that the correct number of bytes have been read in and saved
+- The routine verifies that the correct number of bytes have been read in and loaded
 - Clears the Tape File Information Block and the optional go address
 - The end address is checked against the start address, if end is lower than start, the routine will jump to display an error message.
 - The routine then jumps to the next operation or returns to the main program.
 
-
-
-
+5. The overall process is as follows:
+- Prepare the data to be saved
+- Format the tape
+- Calibrate the tape drive
+- Run the Save Routine Preamble which shifts the file number, start address, and optional go address across to the Tape File Information Block, calculates the length of the block and transfers it to the Tape File Information Block, and check if the end address is lower than the start address, the routine will jump to display an error message
+- Final Tape Set-up by placing FFFF in the optional go window before entering the perimeter handler
+- Run the Tape Output Routine which outputs a leader of low frequency tone, the File Information Block, several seconds of high frequency middle sync, breaks the data up into blocks of 256 bytes and outputted with a checksum at the end of each block, showing a counter on the TEC LED display showing the number of complete blocks left, outputting an end of file high frequency tone at the end.
+- Input the tape by running the Tape Input Loop which detects a valid leader by counting 1000 cycles of low frequency tone, waits until it detects the start bit of the File Information Block, loads the block in and does a checksum compare, tests the file number window, and the optional start window, then loads and tests the data blocks, verifies that the correct number of bytes have been read in and loaded, clears the Tape File Information Block and the optional go address, checks that the end address is not lower than the start address, and jumps to the next operation or returns to the main program.
 
 ## Theory on encoding for the tape part of DAT
 This can be done by changing the amplitude, frequency or phase of a periodic repeating wave.
