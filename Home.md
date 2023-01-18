@@ -122,11 +122,18 @@ Call up the cassette software by pressing SHIFT and ZERO together. If you have n
 - Run the Tape Output Routine which outputs a leader of low frequency tone, the File Information Block, several seconds of high frequency middle sync, breaks the data up into blocks of 256 bytes and outputted with a checksum at the end of each block, showing a counter on the TEC LED display showing the number of complete blocks left, outputting an end of file high frequency tone at the end.
 - Input the tape by running the Tape Input Loop which detects a valid leader by counting 1000 cycles of low frequency tone, waits until it detects the start bit of the File Information Block, loads the block in and does a checksum compare, tests the file number window, and the optional start window, then loads and tests the data blocks, verifies that the correct number of bytes have been read in and loaded, clears the Tape File Information Block and the optional go address, checks that the end address is not lower than the start address, and jumps to the next operation or returns to the main program.
 
-## Theory on encoding for the tape part of DAT
-This can be done by changing the amplitude, frequency or phase of a periodic repeating wave.
+## Theory on encoding data onto tape 
+this not necessarily how the DAT does it, see monitor code and comments
 
-From www;
-For example one approach is known as ASK, amplitude shift keying and this approach involves having a way that either has a positive amplitude or an amplitude of zero to encode the bits 1 and 0. 
+This can be done by changing the 
+- amplitude, 
+- frequency 
+- or phase 
+of a periodic repeating wave.
+
+
+## ASK
+For example one approach is known as ASK, `amplitude shift keying` and this approach involves having a way that either has a positive amplitude or an amplitude of zero to encode the bits 1 and 0. 
 ```
 s(t) = A cos(2 Pi Fc t), for 1 then A>0, 0 for A=0
 ```
@@ -135,20 +142,23 @@ the signal so we can see what this looks like in the following example.
 
 The delineation of each signal element I'll be encoding this binary string using amplitude shift keying so whenever there is a 0 we simply have a flat line of 0 voltage but whenever there is a 1 we will have some wave with the given amplitude. The number of ripples within a single signal element depends on what the carrier frequency is but it ultimately doesn't matter too much for how ASK works it's just a matter of a technical detail so here when we're encoding ones we have a wave that's fluctuating and then when we go back to 0 we have a flat line again then for the one will have wave again then flat for zero then waving for the one that's throughout here as well and etc.
 
-This is not the only way to encode digital data using analog signals. Instead of changing the amplitude we could instead change the frequency and one scheme for doing this is BFSK, binary frequency shift keying. There's another scheme called MFSK, multi frequency shift keying where we can encode more signals in just zeros and ones but if we're only encoding zeros and ones we have a formula that looks like the following
+## FSK
+Instead of changing the amplitude we could instead change the `frequency` and one scheme for doing this is 
+- BFSK, binary frequency shift keying. There's another scheme called 
+- MFSK, multi frequency shift keying where we can encode more signals in just zeros and ones but if we're only encoding zeros and ones we have a formula that looks like the following
 ```
 s(t) = A cos(2 Pi Fc1 t) // digital 1 f1
 s(t) = A cos(2 Pi Fc2 t) // digital 0 f2
 ```
 This function like the previous one encodes the signal as a function of time and we still have an amplitude cosine and a 2pi the only difference between encoding a one or a zero is that the frequencies are different. We have one frequency that we'll use for encoding a binary 1 and a different frequency for encoding a binary 0.
 
-We are not limited to using 2 frequencies we can actually create a scheme known as MFSK, multiple frequency shift keying and the formula looks like the following
+for MFSK or more than 2 frequencies we can use multiple frequency shift keying and the formula looks like the following
 ```
 s(t) = A cos(2 Pi Fci t) // 1<i<M 
 ```
 Pick the values of `i` and the frequency in such a way that we span the range of possible values we're encoding so `i` will actually be in a given range and we will spread the frequencies out within that range to make sure that each of them is distinct. But as the number of different frequencies increases it increasingly is difficult to discern the distinction between different frequencies. There is a risk of having trouble discerning the signal.
 
-
+## BPSK
 Another way is BPSK, binary phase-shift keying, this approach is essentially same base formula as the others but now we will be changing the phase of our signal rather than the frequency or the amplitude. The formula looks like 
 ```
 s(t) = A cos(2 Pi Fc t)      // digital 1 
@@ -163,7 +173,7 @@ If we use a carrier frequency of 2 the result will look like
 
 ![](https://github.com/SteveJustin1963/tec-DAT/blob/master/pics/bpsk.jpg)
 
-There are still other methods as well see https://en.wikipedia.org/wiki/Phase-shift_keying
+There are still other methods .... https://en.wikipedia.org/wiki/Phase-shift_keying
 
 
 
