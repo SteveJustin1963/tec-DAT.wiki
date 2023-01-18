@@ -111,26 +111,8 @@ There are still other methods as well see https://en.wikipedia.org/wiki/Phase-sh
 
 
 
-### Other DAT PCB builds
-- Brian Chiha
-"Okay, me again!.  LCD Particle Physics on a TEC-1F.    If you would like an Ultimate Add-On Board for the TEC-1F (board only).  Message me.  $14 inc. postage.  I'm still working on a ROM for the board, I plan to include Disassembler, 8x8 Games and TE Magazine code + extras"
 
-" Sneak peek at the TEC-1F Ultimate Expansion board, soon to be released. It is an all-in-one expansion for all your TEC needs.  It includes an 8x8 LED Matrix, LCD display, ROM/RAM Expansion, Single Stepping interrupts, and timed 5Hz-165Hz interrupts.
-It plugs in directly on top of the TEC-1F via header pins.   Here are some pictures and a video showing how the stepper works. (this was requested).  Video also shows the LCD and 8x8 working. I'll prepare a ROM to go with BMON in the coming months."
-
-
-![310139155_10162210872284056_4000640632497298524_n](https://user-images.githubusercontent.com/58069246/194762452-aedd2334-35ea-401c-b04e-906fa4b18579.jpg)
-![310162465_10162210872249056_8638298831846877900_n](https://user-images.githubusercontent.com/58069246/194762468-8f4087ef-c286-4bac-91b6-9e306aab18c2.jpg)
-
-
-
-
-- Ben Grimmett
-![50480628_10155988682110869_7917208216545525760_n](https://user-images.githubusercontent.com/58069246/194762762-295da801-78b8-4ddc-8784-fa0a7b4743fa.jpg)
-
-
-
-### Iterate
+##  Iterate
 
 - https://www.facebook.com/groups/AusVintage/search/?query=DAT&epa=SEARCH_BOX
 - analyze Jims comments on JMON code and flow chart the comments and code 
@@ -143,7 +125,7 @@ It plugs in directly on top of the TEC-1F via header pins.   Here are some pictu
 - Composite Video
 - VGA
 
-### References
+##  References
 - https://hackaday.com/2018/10/07/reading-old-data-tapes-the-hard-way/
 - https://github.com/SteveJustin1963/tec-MAGAZINES/blob/master/talking_electronics_15.pdf
 - https://github.com/SteveJustin1963/tec-MONITOR
