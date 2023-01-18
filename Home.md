@@ -64,6 +64,43 @@ Call up the cassette software by pressing SHIFT and ZERO together. If you have n
 
 ## JMON monitor code listing
 
+The Save Routine Preamble:
+- Shifts the file number, start address, and optional go address across to the Tape File Information Block
+- Calculates the length of the block and transfers it to the Tape File Information Block
+- If the end address is lower than the start address, the routine will jump to display an error message
+
+Final Tape Set-up:
+- Places FFFF in the optional go window before entering the perimeter handler
+- Tape Output Routine:
+- Outputs a leader of low frequency tone
+- Outputs the File Information Block
+- Outputs several seconds of high frequency middle sync
+- The data is broken up into blocks of 256 bytes and outputted with a checksum at the end of each block
+- A counter is shown on the TEC LED display showing the number of complete blocks left
+- If there is an odd-sized block, it is outputted as the last block
+- Outputs an end of file high frequency tone at the end.
+
+Output loop starts here.
+- The byte counter and block formation applies to the Tape Input Loop as well
+
+Tape Input Loop:
+- The Tape Input Routine uses the time it takes to output the middle sync to display the file number.
+- The blocks of data are read in and checked for errors using the checksum at the end of each block.
+- If an error is detected, the routine will jump to display an error message.
+- The TEC LED display shows the number of complete blocks left to be read in.
+- If there is an odd-sized block, it is read in as the last block.
+- After all the blocks have been read in, the routine checks for the end of file high frequency tone.
+- If the tone is not detected, the routine will jump to display an error message.
+- If the end of file tone is detected, the routine jumps to the post-amble routine.
+
+The Save Routine Post-amble:
+- Verifies that the correct number of bytes have been read in and saved
+- Clears the Tape File Information Block and the optional go address
+- The end address is checked against the start address, if end is lower than start, the routine will jump to display an error message.
+- The routine then jumps to the next operation or returns to the main program.
+
+
+
 
 
 ## Theory on encoding for the tape part of DAT
