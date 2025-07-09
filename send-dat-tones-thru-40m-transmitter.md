@@ -43,5 +43,122 @@ This detailed approach ensures reliable storage of program data on a tape record
 
 # modulation
 
+[cite_start]The code you provided uses a form of **frequency shift keying (FSK)** for encoding or modulation, where different durations of high and low tones represent binary data[cite: 1380, 1381, 1382, 1422, 1423, 1424].
+
+Specifically, the encoding works as follows:
+
+* [cite_start]**Logic 0:** Represented by 4 short periods of a high tone followed by 1 long period of a low tone[cite: 1381, 1424].
+* [cite_start]**Logic 1:** Represented by 2 short periods of a high tone and 2 long periods of a low tone[cite: 1381, 1423].
+
+[cite_start]These descriptions refer to "high-speed figures," and for "low speed," these counts are doubled[cite: 1382]. [cite_start]The bits are decoded by counting the ratio of short periods to long periods[cite: 1383].
+
+# frequencies
+
+Here's an approximation of the frequencies, assuming the Z80 CPU clock is 4MHz and based on the period measurement routine:
+
+The `PERIOD MEASUREMENT` routine (starting at `0630h`) measures the time a tape signal stays high or low. [cite_start]It increments the `DE` register within loops that are controlled by the tape input level[cite: 1].
+
+[cite_start]Let's analyze the `PERIOD MEASUREMENT` routine[cite: 1]:
+* [cite_start]The routine initializes `DE` to `0000h`[cite: 1].
+* [cite_start]It then enters a loop (`0633h` to `0637h` and `063Ch` to `0640h`) where `DE` is incremented (`INC DE`) as long as the tape input level remains high or low[cite: 1].
+* Each `INC DE` instruction takes 6 clock cycles. [cite_start]The loop also contains `IN A, (03)` (11 cycles) and `RLA` (4 cycles), `JR NC, 0633` (8 or 12 cycles) or `JR C, 063C` (8 or 12 cycles)[cite: 1].
+* [cite_start]At `0647h`, the measured period (in `E`) is compared to `1Ah` (26 decimal)[cite: 1]. [cite_start]This value `1Ah` is the "threshold" between a short and long period[cite: 1].
+
+While a precise calculation of the loop's clock cycles is complex without knowing the exact Z80 instruction timings for each instruction, we can estimate based on the threshold.
+
+If a value of `1Ah` in `DE` represents the threshold, and `DE` is incremented roughly once per loop iteration, then the number of loop iterations directly relates to the duration.
+
+**Estimated Calculation:**
+
+Let's assume an average loop iteration takes approximately 20-30 clock cycles (this is a rough estimate and would require precise Z80 instruction timings for accuracy).
+
+* If `DE` reaches `1Ah` (26 decimal) for a "short" period, and assuming each increment of `DE` takes *approximately* `X` clock cycles:
+    * Total clock cycles for a "short" period ≈ $26 * X$
+* [cite_start]The `OUTPUTS A SINGLE BIT` routine (starting at `0666h`) defines the number of "half cycles" (represented in `L`) for high and low tones[cite: 1].
+    * [cite_start]**Logic 0:** 4 short periods (high tone) and 1 long period (low tone)[cite: 1].
+        * [cite_start]`LD L, 10h` (16 decimal) for high tone cycle count[cite: 1].
+        * [cite_start]`LD L, 04h` (4 decimal) for low tone cycle count[cite: 1].
+    * [cite_start]**Logic 1:** 2 short periods (high tone) and 2 long periods (low tone)[cite: 1].
+        * [cite_start]`LD L, 08h` (8 decimal) for high tone cycle count[cite: 1].
+        * [cite_start]`LD L, 08h` (8 decimal) for low tone cycle count[cite: 1].
+
+[cite_start]The `TONE ROUTINE` (starting at `0686h`) uses `L` as a cycle count and `C` as the period[cite: 1]. [cite_start]`C` is loaded with `29h` (41 decimal) for a low tone and `11h` (17 decimal) for a high tone[cite: 1].
+
+[cite_start]These `C` values (`29h` and `11h`) represent the number of times a tight `DJNZ` loop (`0696h`) executes for each half-cycle of the tone[cite: 1].
+
+* [cite_start]`DJNZ` takes 13 cycles if not zero, 8 cycles if zero[cite: 1].
+* [cite_start]Inside the loop, there are also `XOR 80h` (8 cycles), `SBC HL, DE` (15 cycles), and `JR NZ, 0693` (12 or 7 cycles)[cite: 1].
+
+So, for a **high tone (`C = 11h = 17` cycles)**, the duration of one "half-cycle" would be approximately:
+$17 * (13 + 8 + 15 + 12) \text{ cycles} \approx 17 * 48 \text{ cycles} \approx 816 \text{ clock cycles}$.
+Since the `TONE ROUTINE` toggles the speaker bit (`XOR 80h`) in a loop that occurs twice per cycle (once for high, once for low), this effectively means one full cycle takes approximately $2 * 816 = 1632$ clock cycles.
+Frequency = $4,000,000 \text{ Hz} / 1632 \text{ cycles} \approx 2450 \text{ Hz}$.
+
+For a **low tone (`C = 29h = 41` cycles)**, the duration of one "half-cycle" would be approximately:
+$41 * 48 \text{ cycles} \approx 1968 \text{ clock cycles}$.
+One full cycle approximately $2 * 1968 = 3936$ clock cycles.
+Frequency = $4,000,000 \text{ Hz} / 3936 \text{ cycles} \approx 1016 \text{ Hz}$.
+
+These are approximate frequencies. The actual frequencies would depend on the exact Z80 instruction cycle counts and any other overhead in the `TONE ROUTINE` loops.
+
+In summary, for a 4MHz clock, the approximate frequencies are:
+* **High Tone:** ~2.45 kHz
+* **Low Tone:** ~1.02 kHz
+
+# send on CW radio
+
+Feeding these FSK tones into a simple CW (Continuous Wave) 40m transmitter requires some adaptation, as CW typically involves simply turning a carrier on and off (on-off keying, OOK) at a specific frequency, while FSK uses two distinct frequencies.
+
+Here's how you could approach it, with considerations for a "simple" transmitter:
+
+**1. Directly Modifying the VFO/Oscillator (Challenging for Simple CW):**
+
+* **Concept:** The most direct way to implement FSK is to rapidly shift the frequency of your transmitter's Variable Frequency Oscillator (VFO) or main oscillator between the two calculated tone frequencies (e.g., ~2.45 kHz and ~1.02 kHz above or below your desired 40m CW operating frequency, or directly at those offsets from a nominal CW tone).
+* **Challenges for Simple CW:**
+    * **Frequency Stability:** Simple CW transmitters often use basic oscillators (like a crystal oscillator or a simple LC VFO) that are designed for stability at a single frequency. Rapidly shifting their frequency by a few kilohertz without introducing significant drift, chirp, or instability is difficult.
+    * **Switching Speed:** The rate at which you need to switch between the tones for data transmission (which dictates the "short" and "long" periods) might be too fast for a mechanically tuned VFO or a crystal-based oscillator to respond cleanly.
+    * **Control Mechanism:** You'd need a voltage-controlled oscillator (VCO) or a varactor diode in your VFO circuit, with the digital output from your Z80 system (representing the FSK tones) driving a Digital-to-Analog Converter (DAC) or a simple voltage switch to control the varactor.
+
+**2. Audio Input to a Sideband Transmitter (More Common for FSK):**
+
+* **Concept:** While you specified a "CW transmitter," if it has any form of audio input (like a simple AM or SSB modulator often found in slightly more complex QRP rigs), you could generate the FSK tones as actual audio and feed them into the transmitter's audio input. The transmitter would then transmit these audio tones as sidebands on the 40m carrier.
+* **How it works:**
+    * [cite_start]The Z80 system generates the ~2.45 kHz and ~1.02 kHz audio tones (as described by the tone generation routines [cite: 1]).
+    * These audio signals are then fed into the microphone or audio input of an SSB (Single Sideband) or even a simple AM transmitter.
+    * The transmitter's modulator converts these audio frequencies into corresponding radio frequencies around the 40m band. For example, if you're on USB (Upper Sideband), a 1 kHz audio tone would be transmitted as $F_{carrier} + 1 \text{ kHz}$, and a 2.45 kHz tone as $F_{carrier} + 2.45 \text{ kHz}$.
+* **Advantages:** This is a much more common and stable way to transmit FSK with amateur radio equipment, as the audio generation and RF modulation are handled by separate, purpose-built stages.
+* **Limitations:** A "simple CW transmitter" might not have the necessary SSB or AM modulation capabilities.
+
+**3. External Modulator for On-Off Keying (Simulating FSK with OOK for simpler CW):**
+
+* **Concept:** This is a compromise. A very simple CW transmitter is often just an oscillator that's keyed on and off. You *cannot* achieve true FSK with just on-off keying of a single frequency. However, you *could* simulate a form of "data over CW" by translating your FSK tones into varying on-off patterns, similar to how PSK31 or MFSK modes work by varying phase or multiple tones, but in a very basic way.
+* **How it might work (limited FSK simulation):**
+    * You would choose *one* of your FSK tone frequencies as your "carrier tone" (e.g., the 2.45 kHz high tone).
+    * When a "logic 1" is supposed to be sent, you transmit the carrier for a specific duration.
+    * When a "logic 0" is supposed to be sent, you transmit the carrier for a different specific duration, or perhaps even transmit nothing (silence) for a duration.
+    * The receiver would then have to interpret these varying on/off durations as logic 0s and 1s.
+* **Limitations:** This is *not* true FSK. It's a form of pulse-width modulation or baud-rate keying. It loses the spectral efficiency and noise immunity benefits of true FSK, and it relies heavily on precise timing at both the transmitter and receiver. It's also less robust than actual FSK.
+
+**Practical Considerations for a Simple CW 40m Transmitter:**
+
+For a truly "simple CW 40m transmitter" that only does on-off keying (like a basic QRP "pixie" kit):
+
+* You would typically **not** feed an audio signal directly into the output. CW transmitters are designed to output a clean, unmodulated carrier. Feeding an audio signal into the RF output stage would result in distorted, wideband emissions.
+* [cite_start]The `OUT (01), A` and `OUT (02), A` instructions [cite: 1] indicate that the Z80 is controlling specific output ports that are likely connected to the speaker or other tone-generating hardware. To get these tones into an RF transmitter, you'd need a circuit that takes these audio-frequency tones and uses them to either:
+    1.  **Shift the VFO frequency (complex for simple CW).**
+    2.  **Modulate an SSB/AM stage (if your CW rig has one).**
+    3.  **Key the transmitter on/off in a patterned way (simple but not true FSK).**
+
+**Recommendation:**
+
+If your "simple CW 40m transmitter" is just a keyed oscillator, direct FSK as defined by the provided code is fundamentally incompatible without significant modifications to the transmitter's RF section (adding a varactor-tuned VFO and appropriate control circuitry).
+
+The most practical approach to using these tones with amateur radio (even if your current rig is just CW) would be to:
+
+1.  **Generate the audio FSK tones from your Z80 system.**
+2.  **Feed these audio tones into an *SSB transmitter's* audio input.** This is the standard way to transmit FSK data modes.
+
+If you are strictly limited to a basic on-off CW transmitter, you would have to adapt your data encoding to a simple on-off keying scheme, rather than true FSK.
+
 
 
