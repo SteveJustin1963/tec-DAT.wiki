@@ -58,6 +58,9 @@ It's a challenging but rewarding process! Here are a few key points on the diffi
 
 Let me know if you would like to adjust this script to handle a different format (like the C64's more complex pulse-length encoding) or if you want to explore the concept of the FFT frequency detection in more detail!
 
+
+
+
 ```
 # Octave Script for Cassette Data I/O (Kansas City Standard - KCS)
 # This script demonstrates how to generate audio data (ENCODE) 
