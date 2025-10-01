@@ -50,11 +50,11 @@ Oct 1, 2:47 PM​
 
 It's a challenging but rewarding process! Here are a few key points on the difficulty:
 
-    Synchronization is Hard: The decode_kcs_file function I provided uses a simplified approach to find the bits. In reality, the tape speed isn't perfectly constant. A robust decoder needs a sophisticated Phase-Locked Loop (PLL) or an equivalent algorithm to constantly measure the incoming frequency and adjust the sampling window for each bit, ensuring the data is read correctly despite tape speed fluctuations.
+Synchronization is Hard: The decode_kcs_file function I provided uses a simplified approach to find the bits. In reality, the tape speed isn't perfectly constant. A robust decoder needs a sophisticated Phase-Locked Loop (PLL) or an equivalent algorithm to constantly measure the incoming frequency and adjust the sampling window for each bit, ensuring the data is read correctly despite tape speed fluctuations.
 
-    Noise and Jitter: Cassette tapes introduce noise, distortion, and signal dropouts. The decoding process requires good filtering (like the bandpass filter shown) to isolate the 1200 Hz and 2400 Hz tones accurately.
+Noise and Jitter: Cassette tapes introduce noise, distortion, and signal dropouts. The decoding process requires good filtering (like the bandpass filter shown) to isolate the 1200 Hz and 2400 Hz tones accurately.
 
-    Real-Time vs. File-Based: The included script uses file-based I/O (audioread/audiowrite), which is reliable but requires you to record the SBC's output to a .wav file first, and then run the decoding script. Achieving true real-time I/O (where Octave listens and decodes as the SBC plays) is much harder and often requires specific, non-standard Octave/MATLAB toolboxes or libraries.
+Real-Time vs. File-Based: The included script uses file-based I/O (audioread/audiowrite), which is reliable but requires you to record the SBC's output to a .wav file first, and then run the decoding script. Achieving true real-time I/O (where Octave listens and decodes as the SBC plays) is much harder and often requires specific, non-standard Octave/MATLAB toolboxes or libraries.
 
 Let me know if you would like to adjust this script to handle a different format (like the C64's more complex pulse-length encoding) or if you want to explore the concept of the FFT frequency detection in more detail!
 
